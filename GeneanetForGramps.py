@@ -1481,16 +1481,19 @@ class GPerson(GBase):
 
             # Store the importation place as an Internet note
             if self.url != "":
+                # Shorten URL by removing lang=XX as geneanet truncates URL when importing if too long:
+                path = re.sub('&lang=[^&]*', '', self.url)
+                path = re.sub('lang=[^&]*&', '', path)
                 found = False
                 for u in grampsp.get_url_list():
                     if u.get_type() == UrlType.WEB_HOME \
-                    and u.get_path() == self.url:
+                    and u.get_path() == path:
                         found = True
                 if not found:
                     url = Url()
                     url.set_description("Imported from Geneanet")
                     url.set_type(UrlType.WEB_HOME)
-                    url.set_path(self.url)
+                    url.set_path(path)
                     grampsp.add_url(url)
 
             db.commit_person(grampsp, tran)
