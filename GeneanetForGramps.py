@@ -598,7 +598,7 @@ class GBase:
                 # ISO string, put in a tuple, reversed
                 tab = string.split('-')
                 if len(tab) == 3:
-                    date.set_yr_mon_day(int(tab[0]), int(tab[1]), int(tab[2]))
+                    date.set_yr_mon_day(int(tab[0]), int(tab[1]), int(tab[2]), remove_stop_date=True)
                 elif len(tab) == 2:
                     date.set_yr_mon_day(int(tab[0]), int(tab[1]), 0)
                 elif len(tab) == 1:
